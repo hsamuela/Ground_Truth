@@ -40,6 +40,7 @@ jobs:
       - name: Install Capacitor & add Android platform
         run: |
           npm install
+          npm install --no-save @capacitor/cli
           npx cap add android
           npx cap copy android
 
