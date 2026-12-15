@@ -46,17 +46,16 @@ jobs:
 
       - name: Ensure location permission in AndroidManifest.xml
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          python3 -c '
-          p = "$MANIFEST"
-          with open(p, "r", encoding="utf-8") as f:
-              txt = f.read()
-          perm = "<uses-permission android:name=\\"android.permission.ACCESS_FINE_LOCATION\\" />"
+          python3 - << 'EOF'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          txt = manifest.read_text(encoding="utf-8")
+          perm = '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />'
           if perm not in txt:
-              txt = txt.replace("<application", perm + "\\n    <application", 1)
-          with open(p, "w", encoding="utf-8") as f:
-              f.write(txt)
-          '
+              txt = txt.replace("<application", perm + "\n    <application", 1)
+              manifest.write_text(txt, encoding="utf-8")
+          EOF
 
       - name: Build debug APK
         run: |
